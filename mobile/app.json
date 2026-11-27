@@ -1,0 +1,79 @@
+{
+  "expo": {
+    "name": "Pensa",
+    "slug": "pensa-pension-wallet",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "ng.pensa.wallet",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "ng.pensa.wallet",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#22306B"
+      },
+      "permissions": [
+        "CAMERA",
+        "POST_NOTIFICATIONS",
+        "USE_BIOMETRIC"
+      ],
+      "allowBackup": false,
+      "softwareKeyboardLayoutMode": "resize",
+      "versionCode": 2
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Pensa uses your camera once a year to confirm you're alive, so your pension keeps coming."
+        }
+      ],
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "color": "#22306B"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "backgroundColor": "#22306B",
+          "imageWidth": 160
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Pensa uses Face ID to unlock the app so only you can see your pension."
+        }
+      ]
+    ],
+    "backgroundColor": "#F3F5FB",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "apiAccess": "local",
+      "eas": {
+        "projectId": "79153b51-f2be-4491-a097-5b4cbdc86bef"
+      }
+    },
+    "owner": "aondofa"
+  }
+}
