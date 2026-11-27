@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Sign in · Fraud Alert Verification{% endblock %}
+{% block content %}
+  <section class="auth-panel" aria-labelledby="login-title">
+    <div class="auth-copy">
+      <p class="eyebrow">Secure merchant access</p>
+      <h1 id="login-title">Sign in</h1>
+      <p>Use your account to submit and review payment-alert checks.</p>
+    </div>
+    <form class="stacked-form" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>
+        <span>Username</span>
+        <input name="username" required autocomplete="username">
+      </label>
+      <label>
+        <span>Password</span>
+        <span class="password-field">
+          <input id="login-password" name="password" type="password" required autocomplete="current-password">
+          <button type="button" class="password-toggle" data-password-toggle="login-password" aria-pressed="false">Show</button>
+        </span>
+      </label>
+      <button type="submit">Sign in</button>
+    </form>
+    <p class="auth-switch">No account yet? <a href="{{ url_for('main.register') }}">Create one</a>.</p>
+  </section>
+{% endblock %}

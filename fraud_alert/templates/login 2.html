@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Sign in · Fraud Alert Verification{% endblock %}{% block content %}
+<section class="card narrow"><h1>Sign in</h1><p>Use an account created by the administrator.</p><form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Username<input name="username" required autocomplete="username"></label>
+<label>Password<input name="password" type="password" required autocomplete="current-password"></label><button type="submit">Sign in</button></form></section>{% endblock %}

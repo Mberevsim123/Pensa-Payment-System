@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Verification result · Fraud Alert Verification{% endblock %}
+{% block eyebrow %}Verification evidence{% endblock %}
+{% block page_title %}Result details{% endblock %}
+{% block content %}
+  <a class="back-link" href="{{ url_for('main.dashboard') }}">Back to dashboard</a>
+
+  <section class="result-layout" aria-labelledby="result-title">
+    <div class="result-hero {{ alert.verification.state|lower }}">
+      <p class="eyebrow">Verification result</p>
+      <h1 id="result-title">{{ alert.verification.state }}</h1>
+      <p>{{ alert.verification.reason }}</p>
+    </div>
+
+    <div class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Transaction evidence</p>
+          <h2>Decision details</h2>
+        </div>
+        <span class="status-badge {{ alert.verification.state|lower }}">{{ alert.verification.state }}</span>
+      </div>
+
+      <dl class="detail-grid">
+        <div>
+          <dt>Reference</dt>
+          <dd>{{ alert.reference or 'Not found' }}</dd>
+        </div>
+        <div>
+          <dt>Expected amount</dt>
+          <dd>NGN {{ '%.2f'|format(alert.expected_amount_minor / 100) }}</dd>
+        </div>
+        <div>
+          <dt>Reference match</dt>
+          <dd>{{ 'Yes' if alert.verification.reference_match else 'No' }}</dd>
+        </div>
+        <div>
+          <dt>Amount match</dt>
+          <dd>{{ 'Yes' if alert.verification.amount_match else 'No' }}</dd>
+        </div>
+        <div>
+          <dt>Model risk score</dt>
+          <dd>{{ ('%.1f%%'|format(alert.verification.risk_score * 100)) if alert.verification.risk_score is not none else 'Unavailable' }}</dd>
+        </div>
+        <div>
+          <dt>Request ID</dt>
+          <dd class="mono">{{ alert.id }}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Submitted message</p>
+          <h2>Redacted alert text</h2>
+        </div>
+      </div>
+      <pre>{{ alert.message_redacted }}</pre>
+      <p class="hint">For suspicious, review, unverified, or unavailable results, confirm through an official bank channel before releasing goods.</p>
+    </div>
+  </section>
+{% endblock %}

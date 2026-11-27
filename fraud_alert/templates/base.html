@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Fraud Alert Verification{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body class="{{ 'app-body' if user else 'auth-body' }}">
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  {% if user %}
+    <div class="app-shell">
+      {% include 'partials/sidebar.html' %}
+      <div class="sidebar-backdrop" data-sidebar-close hidden></div>
+
+      <div class="app-main">
+        <header class="topbar">
+          <button class="icon-button menu-button" type="button" data-sidebar-toggle aria-controls="sidebar" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span class="sr-only">Open navigation</span>
+          </button>
+          <div>
+            <p class="eyebrow">{% block eyebrow %}Verification workspace{% endblock %}</p>
+            <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+          </div>
+        </header>
+
+        <main id="content" class="content">
+          {% include 'partials/flashes.html' %}
+  {% else %}
+    <main id="content" class="auth-shell">
+      <section class="auth-brand" aria-label="Application">
+        <a class="brand" href="{{ url_for('main.login') }}">
+          <span class="brand-mark" aria-hidden="true">F</span>
+          <span>
+            <strong>Fraud Alert</strong>
+            <small>Verification</small>
+          </span>
+        </a>
+        <p>Merchant payment-alert screening for local academic demonstration.</p>
+      </section>
+      <div class="auth-content">
+        {% include 'partials/flashes.html' %}
+  {% endif %}
+
+          {% block content %}{% endblock %}
+
+  {% if user %}
+        </main>
+      </div>
+    </div>
+  {% else %}
+      </div>
+    </main>
+  {% endif %}
+</body>
+</html>

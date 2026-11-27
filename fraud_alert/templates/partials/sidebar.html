@@ -1,0 +1,36 @@
+<aside class="sidebar" id="sidebar" aria-label="Application navigation">
+  <div class="sidebar-brand">
+    <a class="brand" href="{{ url_for('main.dashboard') }}">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>
+        <strong>Fraud Alert</strong>
+        <small>Verification</small>
+      </span>
+    </a>
+  </div>
+
+  <nav class="side-nav" aria-label="Primary">
+    <a class="{{ 'active' if request.endpoint == 'main.dashboard' else '' }}" href="{{ url_for('main.dashboard') }}">
+      <span aria-hidden="true">D</span>
+      Dashboard
+    </a>
+    <a class="{{ 'active' if request.endpoint == 'main.history' else '' }}" href="{{ url_for('main.history') }}">
+      <span aria-hidden="true">H</span>
+      History
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="account-chip">
+      <span class="avatar" aria-hidden="true">{{ user.username[:1]|upper }}</span>
+      <span>
+        <strong>{{ user.username }}</strong>
+        <small>{{ user.role|title }}</small>
+      </span>
+    </div>
+    <form method="post" action="{{ url_for('main.logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="sidebar-signout" type="submit">Sign out</button>
+    </form>
+  </div>
+</aside>

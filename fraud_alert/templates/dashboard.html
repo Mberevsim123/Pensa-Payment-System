@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · Fraud Alert Verification{% endblock %}
+{% block eyebrow %}Merchant verification console{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+  <section class="metric-grid" aria-label="Workspace summary">
+    <div class="metric-card">
+      <span>Outcomes</span>
+      <strong>5</strong>
+    </div>
+    <div class="metric-card">
+      <span>Protection</span>
+      <strong>CSRF</strong>
+    </div>
+    <div class="metric-card">
+      <span>Traceability</span>
+      <strong>Audit</strong>
+    </div>
+  </section>
+
+  <div class="workspace-grid">
+    <section class="panel panel-primary" aria-labelledby="new-check-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">New check</p>
+          <h2 id="new-check-title">Verify a payment alert</h2>
+        </div>
+      </div>
+      <p class="section-copy">Submit the customer message and expected amount. Confirmation requires a matching trusted transaction record.</p>
+      <form class="stacked-form" method="post" action="{{ url_for('main.create_alert') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label>
+          <span>Sender label</span>
+          <input name="sender" maxlength="80" autocomplete="off" placeholder="For example, bank sender ID">
+        </label>
+        <label>
+          <span>Expected amount in NGN</span>
+          <input name="expected_amount" inputmode="decimal" autocomplete="off" placeholder="1500.00" required>
+        </label>
+        <label>
+          <span>Alert message</span>
+          <textarea name="message" rows="8" maxlength="2000" required placeholder="NGN 1,500.00 received. Ref: DEMO20260001"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit">Check alert</button>
+          <p class="hint">Never enter a PIN, OTP, password, or full account number.</p>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="recent-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Latest activity</p>
+          <h2 id="recent-title">Recent checks</h2>
+        </div>
+        <a class="secondary-action" href="{{ url_for('main.history') }}">View all</a>
+      </div>
+
+      {% with records=records, empty_title='No checks yet', empty_message='Submitted alerts will appear here with their verification status and timestamp.' %}
+        {% include 'partials/record_list.html' %}
+      {% endwith %}
+    </section>
+  </div>
+{% endblock %}

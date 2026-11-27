@@ -1,0 +1,18 @@
+{% if records %}
+  <div class="record-list">
+    {% for item in records %}
+      <a class="record-row" href="{{ url_for('main.alert_detail', alert_id=item.id) }}">
+        <span class="record-main">
+          <span class="status-badge {{ item.verification.state|lower }}">{{ item.verification.state }}</span>
+          <strong>{{ item.reference or 'No reference found' }}</strong>
+        </span>
+        <span class="record-meta">{{ item.created_at.strftime('%d %b %Y %H:%M') }}</span>
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">
+    <h3>{{ empty_title|default('No records') }}</h3>
+    <p>{{ empty_message|default('Verification records will appear here after the first alert check.') }}</p>
+  </div>
+{% endif %}

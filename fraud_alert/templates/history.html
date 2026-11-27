@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}History · Fraud Alert Verification{% endblock %}
+{% block eyebrow %}Audit trail{% endblock %}
+{% block page_title %}Verification history{% endblock %}
+{% block content %}
+  <section class="panel" aria-label="Verification records">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Records</p>
+        <h2>All checks</h2>
+      </div>
+    </div>
+
+    {% with records=rows.items %}
+      {% include 'partials/record_list.html' %}
+    {% endwith %}
+
+    <nav class="pager" aria-label="History pages">
+      {% if rows.has_prev %}
+        <a href="{{ url_for('main.history', page=rows.prev_num) }}">Previous</a>
+      {% endif %}
+      <span>Page {{ rows.page }}</span>
+      {% if rows.has_next %}
+        <a href="{{ url_for('main.history', page=rows.next_num) }}">Next</a>
+      {% endif %}
+    </nav>
+  </section>
+{% endblock %}
